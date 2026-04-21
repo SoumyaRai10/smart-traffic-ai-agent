@@ -1,2 +1,7 @@
-# smart-traffic-ai-agent
-AI Smart Traffic Monitoring System with n8n emergency vehicle pre-route clearance agent
+## Emergency Vehicle AI Agent
+This repository includes an n8n workflow for emergency vehicle pre-route clearance.
+
+Workflow file:
+emergency-route-clearance-agent.json
+
+Import this JSON into n8n to run the agent.
