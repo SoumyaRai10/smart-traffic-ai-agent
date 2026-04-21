@@ -1,0 +1,307 @@
+{
+    "name": "My workflow 2",
+    "nodes": [
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.manualTrigger",
+            "typeVersion": 1,
+            "position": [
+                0,
+                0
+            ],
+            "id": "2f578731-e662-42c2-973a-13fa4dbac44c",
+            "name": "When clicking ‘Execute workflow’"
+        },
+        {
+            "parameters": {
+                "httpMethod": "POST",
+                "path": "335916f5-9dba-45c6-b3eb-db3b8ce3353a",
+                "responseMode": "=onReceived",
+                "options": {}
+            },
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 2.1,
+            "position": [
+                208,
+                0
+            ],
+            "id": "6398ca77-ed78-44dd-85e1-63ef25c80906",
+            "name": "Webhook",
+            "webhookId": "335916f5-9dba-45c6-b3eb-db3b8ce3353a"
+        },
+        {
+            "parameters": {
+                "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\nconst vehicleId = $json.vehicle_id;\n\nconst authorizedVehicles = [\n\"AMB101\",\n\"AMB102\",\n\"AMB103\",\n\"FIRE007\",\n\"POLICE001\"\n];\n\nif (authorizedVehicles.includes(vehicleId)) {\n return [{\n   verified: true,\n   vehicle_id: vehicleId\n }];\n}\n\nreturn [{\n verified: false,\n vehicle_id: vehicleId\n}];"
+            },
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                416,
+                0
+            ],
+            "id": "f419e374-8582-468c-81e8-36616c36b2b5",
+            "name": "Code in JavaScript"
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "options": {
+                        "caseSensitive": true,
+                        "leftValue": "",
+                        "typeValidation": "strict",
+                        "version": 3
+                    },
+                    "conditions": [
+                        {
+                            "id": "9f912779-e3f9-4ecf-9f58-0210425ce6cb",
+                            "leftValue": "={{ $json.verified }}",
+                            "rightValue": false,
+                            "operator": {
+                                "type": "boolean",
+                                "operation": "true",
+                                "singleValue": true
+                            }
+                        }
+                    ],
+                    "combinator": "and"
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 2.3,
+            "position": [
+                624,
+                0
+            ],
+            "id": "0526f771-82e0-4208-adb1-981e8a013c7a",
+            "name": "If"
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "d00307cb-d600-4324-8981-8479b4225802",
+                            "name": "route_clearance",
+                            "value": "approved",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                832,
+                -96
+            ],
+            "id": "44ff50af-ae28-44f3-bbf8-aaaedffef740",
+            "name": "Edit Fields"
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "3b50b627-2946-4c96-97ef-95559a299c05",
+                            "name": "status",
+                            "value": "Rejected",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                832,
+                96
+            ],
+            "id": "f010db3a-712b-4c34-9fd4-afa456422fa3",
+            "name": "Edit Fields1"
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.wait",
+            "typeVersion": 1.1,
+            "position": [
+                1040,
+                -80
+            ],
+            "id": "c40e0578-de21-483f-b394-c6a7c7fd71dc",
+            "name": "Wait",
+            "webhookId": "68009e7c-1c19-44b2-aef5-ab9c51acd74d"
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "635facb7-4485-4df0-9953-be9dc5fa861b",
+                            "name": "junction_2",
+                            "value": "GREEN",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                1200,
+                -80
+            ],
+            "id": "b85aefc2-cb47-4005-846e-900f3bcc826b",
+            "name": "Edit Fields4"
+        },
+        {
+            "parameters": {},
+            "type": "n8n-nodes-base.wait",
+            "typeVersion": 1.1,
+            "position": [
+                1360,
+                -64
+            ],
+            "id": "05557f09-0df3-436a-a6d4-429da6ae7ee5",
+            "name": "Wait1",
+            "webhookId": "0e29399f-6d36-4d90-b378-0433a0ed5357"
+        },
+        {
+            "parameters": {
+                "assignments": {
+                    "assignments": [
+                        {
+                            "id": "6bc8c01d-2dc8-4bab-9fdb-dd8a4e9ff3bf",
+                            "name": "junction_3",
+                            "value": "GREEN",
+                            "type": "string"
+                        }
+                    ]
+                },
+                "options": {}
+            },
+            "type": "n8n-nodes-base.set",
+            "typeVersion": 3.4,
+            "position": [
+                1536,
+                -64
+            ],
+            "id": "fc3d20bf-81e8-4ae6-90ce-1e550d78d878",
+            "name": "Edit Fields5"
+        }
+    ],
+    "pinData": {
+        "Webhook": [
+            {
+                "json": {
+                    "vehicle_id": "FAKE123"
+                }
+            }
+        ]
+    },
+    "connections": {
+        "Webhook": {
+            "main": [
+                [
+                    {
+                        "node": "Code in JavaScript",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Code in JavaScript": {
+            "main": [
+                [
+                    {
+                        "node": "If",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "If": {
+            "main": [
+                [
+                    {
+                        "node": "Edit Fields",
+                        "type": "main",
+                        "index": 0
+                    }
+                ],
+                [
+                    {
+                        "node": "Edit Fields1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Edit Fields": {
+            "main": [
+                [
+                    {
+                        "node": "Wait",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Wait": {
+            "main": [
+                [
+                    {
+                        "node": "Edit Fields4",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Edit Fields4": {
+            "main": [
+                [
+                    {
+                        "node": "Wait1",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Wait1": {
+            "main": [
+                [
+                    {
+                        "node": "Edit Fields5",
+                        "type": "main",
+                        "index": 0
+                    }
+                ]
+            ]
+        },
+        "Edit Fields5": {
+            "main": [
+                []
+            ]
+        }
+    },
+    "active": true,
+    "settings": {
+        "executionOrder": "v1",
+        "binaryMode": "separate"
+    },
+    "versionId": "222bc653-927d-4889-9118-42e0517d2a28",
+    "meta": {
+        "instanceId": "2d63c8f6134648097cf1674fbc08bfe3241db6f90754c4bb3cb7977900c40783"
+    },
+    "id": "IcItg3asBz985Sm2",
+    "tags": []
+}
